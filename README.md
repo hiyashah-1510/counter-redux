@@ -1,16 +1,51 @@
-# React + Vite
+# 🧩 Redux Reducer – Multiple Initial State Handling
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+## 📌 Overview
+This project demonstrates a **single Redux reducer** that safely handles  
+**multiple initial state formats** and updates values **without mutating state**  
+or causing runtime errors.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🎯 Objective
+- Handle different Redux initial state shapes in **one reducer**
+- Update **only existing values**
+- Prevent **state mutation**
+- Ensure the reducer **never crashes**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🔢 Supported Initial State Scenarios
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Case 1
+[10]
+
+### Case 2
+[{ count: 0 }]
+
+### Case 3
+[{ count: 0 }, { count2: 0 }]
+
+### Case 4
+[{ count: 0, count2: 0 }]
+
+---
+
+## 🔧 Actions Supported
+- **INCREMENT_COUNT**
+- **DECREMENT_COUNT**
+- **INCREMENT_COUNT2**
+- **DECREMENT_COUNT2**
+- **RESET**
+
+---
+
+## ✅ Rules Followed
+- State is **never mutated**
+- A **new state** is always returned
+- **Safe checks** are used
+- All **4 cases** are handled correctly
+- Code runs **without errors**
+
